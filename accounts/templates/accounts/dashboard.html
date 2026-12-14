@@ -1,0 +1,15 @@
+{% extends "accounts/base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+<p style="font-size: 14px; line-height: 1.6; margin-bottom: 24px; text-align: center;">
+  Signed in as <strong>{{ request.user.get_full_name|default:request.user.username }}</strong><br />
+  <span style="color: #555555;">Username: @{{ request.user.username }} &bull; {{ request.user.email }}</span>
+</p>
+
+<form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button type="submit" class="btn-primary">Log Out</button>
+</form>
+{% endblock %}
